@@ -126,6 +126,16 @@ def create_business(data: BusinessIn, authorization: Optional[str] = Header(defa
     return db_request("POST", "umkm_businesses", headers, payload=payload)
 
 
+@app.patch("/api/businesses/{business_id}")
+def update_business(business_id: str, data: BusinessIn, authorization: Optional[str] = Header(default=None)):
+    user, headers = user_context(authorization)
+    payload = data.model_dump()
+    payload["user_id"] = user["id"]
+    return db_request("PATCH", "umkm_businesses", headers,
+                      {"id": "eq." + business_id, "user_id": "eq." + user["id"]},
+                      payload=payload)
+
+
 @app.post("/api/products")
 def create_product(data: ProductIn, authorization: Optional[str] = Header(default=None)):
     user, headers = user_context(authorization)
