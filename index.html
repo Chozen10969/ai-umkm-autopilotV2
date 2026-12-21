@@ -62,3 +62,4 @@ async function ai(kind){try{if(!bid())throw Error("Buat profil usaha terlebih da
 $("reply").onclick=()=>ai("reply");$("promo").onclick=()=>ai("promo");
 (async()=>{const {data}=await sb.auth.getSession();session=data.session;if(session)try{await showApp()}catch(e){note(e.message,true)}})();
 </script></body></html>
+<!-- deployment refresh 2026-12-21 -->
