@@ -1,40 +1,41 @@
 # AI UMKM AutoPilot V2
 
-Aplikasi web responsif untuk membantu UMKM Indonesia mengelola profil usaha, produk, pesanan, dan membuat draf konten dengan Gemini AI.
+Aplikasi web gratis untuk membantu UMKM mengelola profil usaha, produk, pesanan, dan membuat draf promosi/balasan pelanggan dengan Gemini AI.
 
-## Teknologi
-- FastAPI + halaman web responsif
-- Supabase Auth untuk login dan pendaftaran
-- Supabase Database dengan Row Level Security (RLS)
-- Gemini 2.5 Flash untuk generator balasan dan promosi
-- Render untuk hosting
+## Arsitektur tanpa hosting berbayar
+- **GitHub Pages**: hosting tampilan web statis.
+- **Supabase Auth + Database**: login dan penyimpanan data dengan Row Level Security (RLS).
+- **Supabase Edge Functions**: backend aman untuk memanggil Gemini AI.
+- **Gemini 2.5 Flash**: membuat draf konten AI.
 
-## Menjalankan lokal
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-export SUPABASE_URL="https://PROJECT_REF.supabase.co"
-export SUPABASE_PUBLISHABLE_KEY="sb_publishable_..."
-export GEMINI_API_KEY="..."
-uvicorn main:app --reload
-``
+## Deploy tampilan web
+Workflow GitHub Actions ada di `.github/workflows/deploy-pages.yml`.
+1. Buka repository GitHub → **Settings → Pages**.
+2. Pada **Build and deployment**, pilih **Source: GitHub Actions**.
+3. Buka tab **Actions** dan tunggu workflow **Deploy static site to GitHub Pages** selesai.
+4. URL aplikasi akan berbentuk `https://chozen10969.github.io/ai-umkm-autopilotV2/`.
 
-Buka http://127.0.0.1:8000.
+## Aktifkan AI (wajib)
+1. Buka Supabase Dashboard → project `xmnbtzuscrpfyomtasak`.
+2. Buka **Edge Functions → Secrets**.
+3. Tambahkan secret:
+   - Name: `GEMINI_API_KEY`
+   - Value: API key dari https://aistudio.google.com/apikey
+4. Pastikan Edge Function `umkm-ai` berstatus **ACTIVE**.
 
-## Deploy ke Render
-1. Buat Web Service dari repository GitHub ini, atau gunakan Blueprint dari `render.yaml`.
-2. Tambahkan environment variables:
-   - `SUPABASE_URL`: URL proyek Supabase.
-   - `SUPABASE_PUBLISHABLE_KEY`: publishable key Supabase (bukan service role).
-   - `GEMINI_API_KEY`: Gemini API key.
-3. Deploy. Periksa endpoint `/health`.
+Jangan pernah memasukkan Gemini API key, Supabase service-role key, atau secret lain ke GitHub. Hanya Supabase publishable key yang digunakan di halaman web; data tetap dilindungi autentikasi dan RLS.
 
-Jangan pernah memasukkan API key Gemini atau Supabase secret/service-role key ke GitHub. Publishable key boleh digunakan di browser; akses data tetap dibatasi oleh autentikasi dan RLS.
+## Fitur
+- Daftar dan masuk dengan email/password melalui Supabase Auth.
+- Profil usaha.
+- Daftar produk dan harga.
+- Catatan pesanan dan total omzet.
+- Draf promosi untuk WhatsApp, Instagram, Facebook, dan TikTok.
+- Draf balasan pelanggan.
+- Riwayat hasil AI disimpan ke Supabase.
 
-## Catatan fitur
-- Login dan pendaftaran email/password menggunakan Supabase Auth.
-- Data profil usaha, produk, pesanan, dan riwayat generasi disimpan di Supabase.
-- Draf balasan pelanggan dan teks promosi dibuat oleh Gemini.
-- Pengiriman atau pembacaan WhatsApp otomatis belum tersedia; hasil AI harus diperiksa dan dikirim sendiri.
-- Versi awal mendukung satu profil usaha per akun; pengeditan profil dan fitur multi-usaha akan disempurnakan pada iterasi berikutnya.
+## Catatan
+- Aplikasi ini tidak membaca atau mengirim WhatsApp secara otomatis; hasil AI adalah draf untuk diperiksa dan dikirim sendiri.
+- Penggunaan Gemini API mengikuti kuota, kebijakan, dan kemungkinan biaya Google.
+- Hosting GitHub Pages gratis untuk repository publik; batas dan ketentuan GitHub tetap berlaku.
+- File FastAPI lama tetap tersimpan sebagai alternatif, tetapi versi GitHub Pages menggunakan `index.html` dan Supabase Edge Function.
