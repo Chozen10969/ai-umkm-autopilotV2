@@ -35,6 +35,56 @@ button{border-radius:12px;transition:transform .15s ease,box-shadow .15s ease}bu
 #dashboardActions button{background:#fff;color:#263650;border:1px solid var(--line);padding:15px 10px;text-align:left;min-height:78px;box-shadow:0 3px 12px rgba(25,45,85,.035)}
 #dashboardActions button b{display:block;color:var(--brand);font-size:14px;margin-bottom:5px}#dashboardActions button span{font-size:12px;color:var(--muted);font-weight:500}
 @media(max-width:650px){.wrap{padding:12px 12px 105px}.brand{font-size:20px}.brand img{width:44px;height:44px}#app>.panel:first-child{padding:17px}#businessTitle{font-size:22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stats .card{padding:14px;border-radius:16px}.stats .card:last-child{grid-column:1/-1}.stats .card strong{font-size:23px}.quick-nav{bottom:8px;width:calc(100% - 16px);gap:4px;padding:6px}.quick-nav button{font-size:11px;padding:11px 3px}#dashboardActions{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboardActions button{min-height:70px;padding:12px}#tab-business,#tab-products,#tab-orders,#tab-reports,#tab-analysis,#tab-ai{padding:17px}}
+</style><style id="my-umkm-premium-refresh">
+:root{--brand:#1749a8;--brand2:#2563eb;--gold:#d7a52b;--ink:#18243b;--muted:#718096;--canvas:#f3f6fc;--line:#e6ebf3;--green:#159765;--red:#d94b52}
+html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 8% 0%,#e8efff 0,transparent 34%),linear-gradient(180deg,#f7f9fe 0%,#f1f4fa 100%);color:var(--ink)}
+.wrap{max-width:1120px;padding:18px 22px 118px}
+header{position:relative;padding:10px 4px 18px;border-bottom:1px solid rgba(220,228,241,.8);margin-bottom:18px}
+.brand{font-size:24px;font-weight:850;letter-spacing:-.8px;color:#142849}.brand img{width:50px;height:50px;border-radius:16px;box-shadow:0 5px 16px #183c7820}
+.muted{color:var(--muted);line-height:1.55}
+.panel,.card{background:rgba(255,255,255,.94);border:1px solid rgba(225,232,243,.95);border-radius:23px;box-shadow:0 10px 32px rgba(29,53,91,.055)}
+#dashboardSummary{position:relative;overflow:hidden;background:linear-gradient(125deg,#fff 0%,#f4f7ff 65%,#fff9e9 100%);padding:25px}
+#dashboardSummary:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-75px;top:-95px;background:rgba(215,165,43,.10);pointer-events:none}
+#welcome{font-weight:700;color:#65748e}#businessTitle{font-size:28px;line-height:1.2;letter-spacing:-1px;margin:7px 0 20px;color:#142849}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0 12px}
+.stats .card{padding:18px;border-radius:18px;box-shadow:0 5px 18px rgba(25,45,85,.045);background:#fff}
+.stats .card strong{font-size:clamp(22px,3.2vw,30px);font-weight:850;letter-spacing:-1px;color:#172b4d}
+.stats .card:nth-child(1){border-left:4px solid var(--gold)}.stats .card:nth-child(2){border-left:4px solid var(--brand2)}.stats .card:nth-child(3){border-left:4px solid var(--green)}
+#bizSelect{max-width:100%;background:#fff}
+#dashboardActions{gap:12px;margin:18px 0}
+#dashboardActions button{border-radius:18px;min-height:92px;padding:16px;background:linear-gradient(145deg,#fff,#f8faff);border:1px solid #e4eaf5;box-shadow:0 7px 20px rgba(27,49,86,.055)}
+#dashboardActions button b{font-size:15px;color:#1e4fa8}#dashboardActions button span{font-size:12px;line-height:1.4}
+#homeTrendCard{padding:20px;border-radius:22px}
+#tab-business,#tab-products,#tab-orders,#tab-reports,#tab-analysis,#tab-ai,#tab-account{padding:24px;margin-top:16px;border-radius:23px}
+section>h2{font-size:22px;letter-spacing:-.5px;color:#172b4d;padding-bottom:13px;border-bottom:1px solid #edf0f6;margin-bottom:19px}
+section h3{font-size:16px;color:#263c60}
+.report-grid{gap:12px}.report-grid .card{border-radius:17px;padding:17px}.report-grid .card strong{font-size:23px;font-weight:850;color:#1a3156}
+label{display:block;margin:4px 0 2px;color:#455675;font-size:12px;letter-spacing:.15px}
+input,select,textarea{border:1px solid #dce4f0;border-radius:13px;padding:13px 14px;background:#fbfcff;color:#1b2941;box-shadow:inset 0 1px 2px rgba(25,45,85,.025);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#6b91e8;box-shadow:0 0 0 3px rgba(37,99,235,.11);background:#fff}
+button{background:linear-gradient(135deg,#2458c7,#1749a8);border-radius:13px;padding:12px 17px;box-shadow:0 5px 13px rgba(31,78,171,.14);font-weight:750}
+button.secondary,.tab{background:#eef2f9;color:#344765;box-shadow:none;border:1px solid #e3e9f3}
+.tab.active{background:linear-gradient(135deg,#2458c7,#1749a8);color:white;border-color:transparent;box-shadow:0 5px 14px rgba(31,78,171,.18)}
+.quick-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(700px,calc(100% - 24px));padding:8px;border-radius:23px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;background:rgba(255,255,255,.94);border:1px solid rgba(220,228,241,.95);box-shadow:0 12px 38px rgba(22,42,78,.20);backdrop-filter:blur(18px);z-index:40}
+.quick-nav button{min-width:0;padding:10px 3px;border-radius:15px;font-size:12px;line-height:1.2;white-space:normal;box-shadow:none}
+.quick-nav button:before{display:block;font-size:17px;line-height:1.2;margin-bottom:4px}
+.quick-nav button[data-tab="business"]:before{content:"⌂"}.quick-nav button[data-tab="products"]:before{content:"▦"}.quick-nav button[data-tab="orders"]:before{content:"▤"}.quick-nav button[data-tab="reports"]:before{content:"◷"}.quick-nav button[data-tab="ai"]:before{content:"✦"}
+.quick-nav .tab.active{background:linear-gradient(145deg,#2458c7,#1749a8);color:#fff}
+.item{padding:14px 0;border-bottom:1px solid #edf1f7}
+.notice{border:1px solid #dce8fb;border-radius:15px;padding:14px;background:#eff5ff;color:#254b88}
+.error{background:#fff1f0;color:#a42c25;border-color:#f4d7d4}.success{background:#eefaf2;color:#20643a;border-color:#d8f0df}
+.auth{max-width:440px;margin:7vh auto;background:rgba(255,255,255,.97);box-shadow:0 20px 60px rgba(26,47,84,.12)}
+@media(max-width:650px){
+.wrap{padding:10px 12px 112px}header{padding:6px 2px 13px}.brand{font-size:21px}.brand img{width:44px;height:44px}
+#dashboardSummary{padding:18px;border-radius:21px}#businessTitle{font-size:24px;margin-bottom:16px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stats .card{padding:14px;border-radius:16px}.stats .card:last-child{grid-column:1/-1}
+#dashboardActions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#dashboardActions button{min-height:82px;padding:13px;border-radius:16px}
+#tab-business,#tab-products,#tab-orders,#tab-reports,#tab-analysis,#tab-ai,#tab-account{padding:17px;border-radius:20px}
+.report-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.report-grid .card{padding:13px}.report-grid .card strong{font-size:20px}
+.quick-nav{bottom:max(8px,env(safe-area-inset-bottom));width:calc(100% - 18px);padding:6px;border-radius:20px;gap:3px}
+.quick-nav button{font-size:10px;padding:9px 1px;border-radius:14px}
+.quick-nav button:before{font-size:16px;margin-bottom:3px}
+}
 </style></head><body><div class="wrap">
 <header><div><div class="brand"><img src="assets/my-umkm-logo.svg" alt="Logo My UMKM">My UMKM</div><div class="muted">Asisten digital usaha kecil Indonesia</div></div><div class="row"><img id="accountAvatar" class="profile-avatar hidden" style="width:38px;height:38px" alt="Foto profil"><button id="accountOpen" class="secondary hidden">Profil / Akun</button><button id="logout" class="secondary hidden">Keluar</button></div></header>
 <div id="auth" class="panel auth"><div class="auth-brand-wrap"><div class="auth-brand">My <span class="umkm">UMKM</span></div><p class="auth-tagline">Kelola Usaha Lebih Mudah</p></div><h1>Mulai kelola usaha</h1><p class="muted">Masuk atau buat akun untuk membuka dashboard.</p><label>Metode akun</label><select id="authMethod"><option value="email">Email</option><option value="phone">Nomor HP</option></select><label id="identityLabel">Email</label><input id="email" type="email" autocomplete="username" placeholder="nama@email.com"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"><div class="row"><button id="login">Masuk</button><button id="signup" class="secondary">Daftar akun</button></div><div id="otpArea" class="hidden"><label>Kode verifikasi SMS</label><input id="otpCode" inputmode="numeric" autocomplete="one-time-code" placeholder="Masukkan kode OTP"><button id="verifyOtp">Verifikasi nomor</button></div><div id="authmsg" class="muted"></div></div>
