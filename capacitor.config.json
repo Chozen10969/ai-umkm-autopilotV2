@@ -1,6 +1,6 @@
 {
   "appId": "com.aiumkmautopilot.app",
-  "appName": "AI UMKM AutoPilot",
+  "appName": "My UMKM",
   "webDir": "www",
   "bundledWebRuntime": false,
   "android": {
