@@ -32,3 +32,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+# Refresh deployment after the My UMKM feature update (2026-12-22)
